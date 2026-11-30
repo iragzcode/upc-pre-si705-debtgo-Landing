@@ -26,7 +26,7 @@ Edita `FRONTEND_PROD_URL` en la primera constante de [`config.js`](./config.js) 
 | `FRONTEND_PROD_URL` | `https://upc-pre-si705-debtgo-frontend.vercel.app` | Frontend Angular en Vercel |
 | `FRONTEND_LOCAL_URL` | `http://localhost:4200` | Frontend Angular local (`ng serve`) |
 | `BACKEND_PROD_URL` | `https://upc-pre-si705-debtgo-backend.onrender.com/api/v1` | Backend Spring Boot en Render |
-| `YOUTUBE_VIDEO_ID` | `''` | ID de YouTube del video *About-the-Product* |
+| `YOUTUBE_VIDEO_ID` | `'tQ4WK59P-Vw'` | ID de YouTube del video *About-the-Product* |
 
 ### Rutas integradas y sincronización de tema/parámetros
 - `login` → `/auth/sign-in?theme=dark|light`

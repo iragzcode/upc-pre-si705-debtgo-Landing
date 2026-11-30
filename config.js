@@ -19,8 +19,8 @@ export const DEBTGO_CONFIG = Object.freeze({
   EXCHANGE_RATE_API_URL: 'https://open.er-api.com/v6/latest/USD',
   PERU_HOLIDAYS_API_URL: 'https://date.nager.at/api/v3/PublicHolidays',
 
-  // ID del video de YouTube "About-the-Product" (ej. 'dQw4w9WgXcQ').
-  YOUTUBE_VIDEO_ID: '',
+  // ID del video de YouTube "About-the-Product" (https://www.youtube.com/watch?v=tQ4WK59P-Vw)
+  YOUTUBE_VIDEO_ID: 'tQ4WK59P-Vw',
 
   ROUTES: Object.freeze({
     login: '/auth/sign-in',

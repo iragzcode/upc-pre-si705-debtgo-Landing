@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DebtGo | Gestión Inteligente de Deudas y Presupuestos Personales</title>
+    <meta
+      name="description"
+      content="Organiza tus tarjetas de crédito, préstamos y presupuestos mensuales en Perú. Simula cronogramas bajo Sistema Francés, proyecta abonos extraordinarios y recibe alertas preventivas al 80%."
+    />
+    <meta name="theme-color" content="#090D16" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231E40AF'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='35' cy='16' r='3.5' fill='%23FFFFFF'/%3E%3Cpath d='M48 29h-2.2c-1.1-2.5-3.1-4.5-5.8-5.6V19l-5 3.1c-1-.2-2-.3-3-.3-6.4 0-11.5 4.4-12.5 10.1-.8-.3-1.7-.9-1.7-1.9 0-.8-.7-1.5-1.5-1.5S14.8 29.2 14.8 30c0 2.3 1.4 4.1 3.4 4.9.6 2.9 2.2 5.4 4.6 7v3.6c0 .8.7 1.5 1.5 1.5h3c.8 0 1.5-.7 1.5-1.5V43c1 .2 2.1.3 3.2.3 1.2 0 2.3-.1 3.4-.3v2.5c0 .8.7 1.5 1.5 1.5h3c.8 0 1.5-.7 1.5-1.5v-3.7c2.2-1.4 3.8-3.6 4.5-6.2h2.1c1.1 0 2-.9 2-2v-2.6c0-1.1-.9-2-2-2zM36.5 29c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5z' fill='%23FFFFFF'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DebtGo",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es-PE",
+        "description": "Plataforma web de gestión de deudas, simulador de cronogramas bajo Sistema Francés y control de presupuestos personales con alertas preventivas en Perú.",
+        "author": {
+          "@type": "Organization",
+          "name": "Luxus · UPC SI705"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <!-- ======================== NAVBAR FLOTANTE GLASSMORPHISM ======================== -->
+    <header class="site-header" id="inicio">
+      <div class="container navbar">
+        <a href="#inicio" class="brand" aria-label="DebtGo — Ir al inicio">
+          <svg class="brand-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="dg-logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1E40AF" />
+                <stop offset="100%" stop-color="#059669" />
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="11" fill="url(#dg-logo-grad)" />
+            <circle cx="22" cy="10.2" r="2.2" fill="#FFFFFF" />
+            <path
+              d="M30.2 18.2h-1.4c-.7-1.6-2-2.8-3.6-3.5V12l-3.1 1.9c-.6-.1-1.3-.2-1.9-.2-4 0-7.2 2.8-7.8 6.3-.5-.2-1.1-.6-1.1-1.2 0-.5-.4-.9-.9-.9s-.9.4-.9.9c0 1.4.9 2.6 2.1 3.1.4 1.8 1.4 3.4 2.9 4.4v2.3c0 .5.4.9.9.9h1.9c.5 0 .9-.4.9-.9v-1.6c.6.1 1.3.2 2 .2.8 0 1.4-.1 2.1-.2v1.6c0 .5.4.9.9.9h1.9c.5 0 .9-.4.9-.9v-2.3c1.4-.9 2.4-2.3 2.8-3.9h1.3c.7 0 1.3-.6 1.3-1.3v-1.6c0-.7-.6-1.3-1.2-1.3zM23 18.2c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"
+              fill="#FFFFFF"
+            />
+          </svg>
+          <span class="brand-text">
+            <strong>DebtGo</strong>
+          </span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Navegación principal">
+          <ul class="nav-links">
+            <li><a href="#el-problema">El Problema</a></li>
+            <li><a href="#bento-suite">Bento Suite</a></li>
+            <li><a href="#simulador-vivo">Simulador Vivo</a></li>
+            <li><a href="#demo-app">Demo App</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="platform-status" id="platform-status" aria-live="polite">
+            <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+            <span class="status-label" id="status-label">Conectando...</span>
+            <button
+              type="button"
+              class="env-chip"
+              id="env-toggle-btn"
+              title="Cambiar entre entorno Local (localhost:4200) y Producción"
+              aria-label="Cambiar entorno de conexión"
+            >
+              <span id="env-badge-text">Prod</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Cambiar a modo claro"
+            title="Cambiar entre modo oscuro y claro"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" /><path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" /><path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <a
+            href="https://upc-pre-si705-debtgo-frontend.vercel.app/auth/sign-in?theme=dark"
+            data-app-route="login"
+            class="btn btn-ghost btn-sm"
+          >
+            Iniciar Sesión
+          </a>
+          <a
+            href="https://upc-pre-si705-debtgo-frontend.vercel.app/auth/sign-up?theme=dark"
+            data-app-route="register"
+            class="btn btn-emerald btn-sm"
+          >
+            Crear Cuenta Gratis
+          </a>
+        </div>
+
+        <div class="mobile-controls">
+          <button
+            type="button"
+            class="icon-btn"
+            id="mobile-theme-toggle"
+            aria-label="Cambiar tema claro u oscuro"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" /><path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" /><path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Abrir menú de navegación"
+          >
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <nav aria-label="Navegación móvil">
+          <ul class="mobile-nav-links">
+            <li><a href="#el-problema">El Problema</a></li>
+            <li><a href="#bento-suite">Bento Suite</a></li>
+            <li><a href="#simulador-vivo">Simulador Vivo</a></li>
+            <li><a href="#demo-app">Demo App</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+          <div class="mobile-env-row">
+            <span id="mobile-status-text">Frontend: upc-pre-si705-debtgo-frontend.vercel.app</span>
+            <button type="button" class="env-chip" id="mobile-env-toggle">Cambiar</button>
+          </div>
+          <div class="mobile-cta-group">
+            <a
+              href="https://upc-pre-si705-debtgo-frontend.vercel.app/auth/sign-in?theme=dark"
+              data-app-route="login"
+              class="btn btn-ghost btn-block"
+            >
+              Iniciar Sesión
+            </a>
+            <a
+              href="https://upc-pre-si705-debtgo-frontend.vercel.app/auth/sign-up?theme=dark"
+              data-app-route="register"
+              class="btn btn-emerald btn-block"
+            >
+              Crear Cuenta Gratis
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido-principal">
+      <!-- ======================== HERO ASIMÉTRICO + DASHBOARD INTERACTIVO ======================== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-ambient" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="product-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Gestión Financiera Inteligente para Perú
+            </span>
+
+            <h1 id="hero-title">
+              Recupera el control de tus deudas y protege tu presupuesto mensual
+            </h1>
+
+            <p class="hero-lead">
+              Centraliza tarjetas, préstamos y gastos en Soles y Dólares. Simula cronogramas bajo
+              Sistema Francés, proyecta cuánto ahorras con abonos extraordinarios y recibe alertas
+              preventivas antes de exceder tu límite.
+            </p>
+
+            <div class="hero-ctas">
+              <a
+                href="https://upc-pre-si705-debtgo-frontend.vercel.app/auth/sign-up?theme=dark"
+                data-app-route="register"
+                class="btn btn-emerald btn-lg"
+              >
+                <span>Comenzar Gratis</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+
+              <a href="#simulador-vivo" class="btn btn-ghost btn-lg">
+                Probar Simulador en Vivo
+              </a>
+            </div>
+
+            <div class="hero-meta-strip">
+              <div class="meta-cell">
+                <span class="meta-label">Tipo de Cambio Vivo</span>
+                <strong class="mono" id="hero-fx-rate">1 USD = S/ 3.752</strong>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">Próx. Feriado Bancario</span>
+                <strong class="mono" id="hero-holiday-label">Cargando PE...</strong>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">Motor de Amortización</span>
+                <strong class="mono">Sistema Francés</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mockup Interactivo del Dashboard Real de DebtGo -->
+          <div class="hero-dashboard" aria-label="Mockup interactivo del Dashboard DebtGo">
+            <div class="dash-shell">
+              <div class="dash-topbar">
+                <div class="dash-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="dash-url mono">app.debtgo.pe/dashboard</span>
+                <a
+                  href="https://upc-pre-si705-debtgo-frontend.vercel.app/dashboard?theme=dark"
+                  data-app-route="dashboard"
+                  class="dash-open-pill"
+                >
+                  Abrir App ↗
+                </a>
+              </div>
+
+              <!-- Pestañas conmutables del Dashboard Hero -->
+              <div class="dash-tabs" role="tablist" aria-label="Vistas rápidas del Dashboard DebtGo">
+                <button
+                  type="button"
+                  role="tab"
+                  id="hero-tab-overview"
+                  aria-selected="true"
+                  aria-controls="hero-panel-overview"
+                  tabindex="0"
+                  class="dash-tab is-active"
+                >
+                  Vista General
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="hero-tab-debts"
+                  aria-selected="false"
+                  aria-controls="hero-panel-debts"
+                  tabindex="-1"
+                  class="dash-tab"
+                >
+                  Mis Deudas
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="hero-tab-alerts"
+                  aria-selected="false"
+                  aria-controls="hero-panel-alerts"
+                  tabindex="-1"
+                  class="dash-tab"
+                >
+                  Alertas 80%
+                  <span class="tab-count mono">2</span>
+                </button>
+              </div>
+
+              <!-- Panel 1: Vista General -->
+              <div role="tabpanel" id="hero-panel-overview" aria-labelledby="hero-tab-overview" class="dash-panel">
+                <div class="dash-kpis">
+                  <div class="dash-kpi">
+                    <span class="dash-kpi-label">Saldo Pendiente</span>
+                    <strong class="mono text-danger-soft" id="dash-debt-soles">S/ 12,450.00</strong>
+                    <small class="mono" id="dash-debt-usd">≈ USD 3,318.23</small>
+                  </div>
+                  <div class="dash-kpi">
+                    <span class="dash-kpi-label">Gasto del Periodo</span>
+                    <strong class="mono" id="dash-spent-soles">S/ 1,890.00</strong>
+                    <small class="mono" id="dash-spent-usd">≈ USD 503.73</small>
+                  </div>
+                  <div class="dash-kpi dash-kpi--emerald">
+                    <span class="dash-kpi-label">Ahorro Proyectado</span>
+                    <strong class="mono text-emerald-bright" id="dash-saved-soles">S/ 1,840.50</strong>
+                    <small class="mono">7 meses menos</small>
+                  </div>
+                </div>
+
+                <div class="dash-panel-card">
+                  <div class="dash-card-head">
+                    <span>Presupuesto vs. Gasto Acumulado</span>
+                    <span class="mono dash-period">2026-11</span>
+                  </div>
+                  <div class="budget-bars">
+                    <div class="budget-row">
+                      <div class="budget-meta">
+                        <span>Alimentación</span>
+                        <span class="mono">S/ 680 / S/ 800 (85%)</span>
+                      </div>
+                      <div class="progress-track">
+                        <div class="progress-fill progress-fill--warn" style="width: 85%"></div>
+                      </div>
+                    </div>
+                    <div class="budget-row">
+                      <div class="budget-meta">
+                        <span>Transporte</span>
+                        <span class="mono">S/ 210 / S/ 350 (60%)</span>
+                      </div>
+                      <div class="progress-track">
+                        <div class="progress-fill progress-fill--cobalt" style="width: 60%"></div>
+                      </div>
+                    </div>
+                    <div class="budget-row">
+                      <div class="budget-meta">
+                        <span>Servicios</span>
+                        <span class="mono">S/ 410 / S/ 400 (102%)</span>
+                      </div>
+                      <div class="progress-track">
+                        <div class="progress-fill progress-fill--danger" style="width: 100%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2: Mis Deudas -->
+              <div role="tabpanel" id="hero-panel-debts" aria-labelledby="hero-tab-debts" class="dash-panel" hidden>
+                <div class="debt-list-preview">
+                  <div class="debt-item-row">
+                    <div>
+                      <strong>Préstamo Personal BCP</strong>
+                      <small class="mono">TEA 16.5% · 11/24 cuotas pagadas</small>
+                    </div>
+                    <div class="debt-item-right">
+                      <strong class="mono">S/ 7,820.00</strong>
+                      <span class="status-tag status-tag--active">Activo</span>
+                    </div>
+                  </div>
+                  <div class="debt-item-row">
+                    <div>
+                      <strong>Tarjeta Visa Interbank</strong>
+                      <small class="mono">TEA 24.0% · 4/12 cuotas pagadas</small>
+                    </div>
+                    <div class="debt-item-right">
+                      <strong class="mono">S/ 3,450.00</strong>
+                      <span class="status-tag status-tag--active">Activo</span>
+                    </div>
+                  </div>
+                  <div class="debt-item-row">
+                    <div>
+                      <strong>Laptop Trabajo (Cuotas)</strong>
+                      <small class="mono">TEA 12.0% · 12/12 cuotas pagadas</small>
+                    </div>
+                    <div class="debt-item-right">
+                      <strong class="mono text-emerald-bright">S/ 0.00</strong>
+                      <span class="status-tag status-tag--paid">Pagado</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 3: Alertas 80% -->
+              <div role="tabpanel" id="hero-panel-alerts" aria-labelledby="hero-tab-alerts" class="dash-panel" hidden>
+                <div class="alerts-preview-list">
+                  <div class="alert-item alert-item--warn">
+                    <span class="alert-badge">Advertencia · 85%</span>
+                    <p><strong>Alimentación</strong> superó el umbral preventivo del 80% configurado para noviembre.</p>
+                    <small class="mono">Saldo restante: S/ 120.00</small>
+                  </div>
+                  <div class="alert-item alert-item--crit">
+                    <span class="alert-badge">Crítico · 102%</span>
+                    <p><strong>Servicios</strong> alcanzó S/ 410.00 sobre tu límite mensual de S/ 400.00.</p>
+                    <small class="mono">Acción sugerida: Ajustar gastos variables</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== EL PROBLEMA ======================== -->
+      <section class="section section-alt" id="el-problema" aria-labelledby="problema-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="problema-title">Por qué las hojas de cálculo fallan cuando tienes más de una deuda</h2>
+            <p class="section-lead">
+              Combinar tarjetas de crédito, créditos personales y gastos diarios sin alertas ni
+              simulaciones claras encarece tus intereses mes a mes.
+            </p>
+          </div>
+
+          <div class="problem-grid">
+            <article class="problem-card">
+              <h3>Cuotas fragmentadas</h3>
+              <p>
+                Fechas de vencimiento distintas entre bancos que generan moras evitables y desorden
+                en tu flujo de caja mensual.
+              </p>
+            </article>
+            <article class="problem-card">
+              <h3>Intereses invisibles</h3>
+              <p>
+                Pagar el mínimo o sin un plan de amortización oculta cuánto interés real estás
+                pagando y cuánto ahorrarías con un abono extra.
+              </p>
+            </article>
+            <article class="problem-card">
+              <h3>Presupuestos tardíos</h3>
+              <p>
+                Anotar gastos al final del mes solo sirve para lamentar el sobregiro, no para
+                frenarlo al 80% de consumo.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== BENTO GRID DE FUNCIONALIDADES (6 MÓDULOS) ======================== -->
+      <section class="section" id="bento-suite" aria-labelledby="bento-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="bento-title">Bento Suite: seis módulos reales conectados a tu cuenta</h2>
+            <p class="section-lead">
+              Cada tarjeta representa un módulo operativo en la aplicación Angular y su API REST en Spring Boot.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <!-- 1. Control Centralizado de Deudas y Cuotas (Ancha: 2 cols) -->
+            <article class="bento-card bento-span-2 reveal">
+              <div class="bento-head">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <line x1="2" y1="10" x2="22" y2="10" />
+                  </svg>
+                </div>
+                <a href="https://upc-pre-si705-debtgo-frontend.vercel.app/deudas?theme=dark" data-app-route="debts" class="bento-link">
+                  Explorar Deudas ↗
+                </a>
+              </div>
+              <h3>1. Control Centralizado de Deudas y Cuotas</h3>
+              <p>
+                Genera automáticamente todas tus cuotas mensuales y descuenta tu saldo pendiente real
+                conforme registras cada pago hasta liquidar la deuda.
+              </p>
+
+              <!-- Micro-visualización: Timeline de cuotas pagadas vs pendientes -->
+              <div class="bento-viz timeline-viz" aria-label="Línea de tiempo de cuotas pagadas y pendientes">
+                <div class="tl-step tl-step--done">
+                  <span class="tl-dot"></span>
+                  <span class="mono">C1 · Pagada</span>
+                </div>
+                <div class="tl-step tl-step--done">
+                  <span class="tl-dot"></span>
+                  <span class="mono">C2 · Pagada</span>
+                </div>
+                <div class="tl-step tl-step--done">
+                  <span class="tl-dot"></span>
+                  <span class="mono">C3 · Pagada</span>
+                </div>
+                <div class="tl-step tl-step--next">
+                  <span class="tl-dot"></span>
+                  <span class="mono">C4 · Próxima</span>
+                </div>
+                <div class="tl-step">
+                  <span class="tl-dot"></span>
+                  <span class="mono">C5 · Pendiente</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Simulador de Abonos Extraordinarios (1 col) -->
+            <article class="bento-card reveal">
+              <div class="bento-head">
+                <div class="bento-icon bento-icon--emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                    <polyline points="17 6 23 6 23 12" />
+                  </svg>
+                </div>
+                <a href="https://upc-pre-si705-debtgo-frontend.vercel.app/deudas/nueva?theme=dark" data-app-route="simulator" class="bento-link">
+                  Simular ↗
+                </a>
+              </div>
+              <h3>2. Simulador de Abonos Extraordinarios</h3>
+              <p>
+                Compara el interés total del cronograma original frente a abonos mensuales o
+                extraordinarios antes de pagar.
+              </p>
+
+              <div class="bento-viz compare-viz">
+                <div class="compare-row">
+                  <span>Sin abono</span>
+                  <div class="compare-bar"><span style="width: 100%" class="bar-muted"></span></div>
+                  <strong class="mono">S/ 1,982</strong>
+                </div>
+                <div class="compare-row">
+                  <span>Con abono</span>
+                  <div class="compare-bar"><span style="width: 64%" class="bar-emerald"></span></div>
+                  <strong class="mono text-emerald-bright">S/ 1,268</strong>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Presupuestos Inteligentes por Categoría (1 col) -->
+            <article class="bento-card reveal">
+              <div class="bento-head">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+                    <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+                    <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+                  </svg>
+                </div>
+                <a href="https://upc-pre-si705-debtgo-frontend.vercel.app/categorias?theme=dark" data-app-route="categories" class="bento-link">
+                  Categorías ↗
+                </a>
+              </div>
+              <h3>3. Presupuestos por Categoría</h3>
+              <p>
+                Establece límites mensuales y monitorea el consumo acumulado con umbral preventivo al 80%.
+              </p>
+
+              <div class="bento-viz threshold-viz">
+                <div class="threshold-track">
+                  <div class="threshold-fill" style="width: 82%"></div>
+                  <span class="threshold-marker" title="Umbral 80%">80%</span>
+                </div>
+                <div class="threshold-legend mono">
+                  <span>Consumo: S/ 656</span>
+                  <span>Límite: S/ 800</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Alertas Preventivas Automáticas (Ancha: 2 cols) -->
+            <article class="bento-card bento-span-2 reveal">
+              <div class="bento-head">
+                <div class="bento-icon bento-icon--warn" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                </div>
+                <a href="https://upc-pre-si705-debtgo-frontend.vercel.app/alertas?theme=dark" data-app-route="alerts" class="bento-link">
+                  Ver Alertas ↗
+                </a>
+              </div>
+              <h3>4. Alertas Preventivas Automáticas</h3>
+              <p>
+                Cada gasto registrado evalúa tu presupuesto en tiempo real y emite notificaciones de
+                Advertencia o Nivel Crítico cuando alcanzas el umbral definido.
+              </p>
+
+              <div class="bento-viz alerts-mini-grid">
+                <div class="mini-notif mini-notif--warn">
+                  <span class="notif-pill">Advertencia</span>
+                  <span>Alimentación llegó al 85% del límite mensual.</span>
+                </div>
+                <div class="mini-notif mini-notif--crit">
+                  <span class="notif-pill">Crítico</span>
+                  <span>Ocio alcanzó el 104% — revisa tus gastos.</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. Reportes Ejecutivos + 2 APIs Externas en Vivo (Ancha: 2 cols) -->
+            <article class="bento-card bento-span-2 reveal">
+              <div class="bento-head">
+                <div class="bento-icon bento-icon--emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                  </svg>
+                </div>
+                <a href="https://upc-pre-si705-debtgo-frontend.vercel.app/reportes?theme=dark" data-app-route="reports" class="bento-link">
+                  Ver Reportes ↗
+                </a>
+              </div>
+              <h3>5. Reportes Ejecutivos, Tipo de Cambio PEN/USD y Feriados Bancarios</h3>
+              <p>
+                Gráficos comparativos de presupuesto, cuotas y saldo consolidado, enriquecidos con
+                dos APIs externas en vivo: cotización USD→PEN y feriados oficiales del Perú.
+              </p>
+
+              <div class="bento-viz api-live-strip">
+                <div class="api-pill">
+                  <small>ExchangeRate-API (En vivo)</small>
+                  <strong class="mono" id="bento-fx-rate">USD → PEN: S/ 3.752</strong>
+                </div>
+                <div class="api-pill">
+                  <small>Nager.Date · Feriados PE</small>
+                  <strong class="mono" id="bento-holiday">Próximo: Consultando...</strong>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Educación Financiera Curada (1 col) -->
+            <article class="bento-card reveal">
+              <div class="bento-head">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                </div>
+                <a href="https://upc-pre-si705-debtgo-frontend.vercel.app/recursos-educativos?theme=dark" data-app-route="education" class="bento-link">
+                  Aprender ↗
+                </a>
+              </div>
+              <h3>6. Educación Financiera Curada</h3>
+              <p>
+                Guías prácticas sobre TCEA vs. TEA, método Bola de Nieve y método Avalancha para
+                tomar decisiones informadas.
+              </p>
+
+              <div class="bento-viz edu-tags">
+                <span>TCEA Real</span>
+                <span>Bola de Nieve</span>
+                <span>Avalancha</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== MINI-SIMULADOR INTERACTIVO ======================== -->
+      <section class="section section-alt" id="simulador-vivo" aria-labelledby="simulador-title">
+        <div class="container">
+          <div class="simulator-shell">
+            <div class="sim-intro">
+              <h2 id="simulador-title">Simulador vivo de ahorro en intereses</h2>
+              <p>
+                Mueve los controles para calcular con Sistema Francés cuánto dinero y cuántos meses
+                ahorras realizando un abono adicional cada mes.
+              </p>
+
+              <div class="sim-sliders">
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <label for="sim-amount">Monto de Deuda (S/)</label>
+                    <output class="mono" id="sim-amount-out" for="sim-amount">S/ 15,000</output>
+                  </div>
+                  <input type="range" id="sim-amount" min="1000" max="60000" step="500" value="15000" />
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <label for="sim-rate">Tasa Anual TEA (%)</label>
+                    <output class="mono" id="sim-rate-out" for="sim-rate">18%</output>
+                  </div>
+                  <input type="range" id="sim-rate" min="5" max="48" step="1" value="18" />
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <label for="sim-extra">Abono Extra Mensual (S/)</label>
+                    <output class="mono text-emerald-bright" id="sim-extra-out" for="sim-extra">S/ 250</output>
+                  </div>
+                  <input type="range" id="sim-extra" min="0" max="1500" step="50" value="250" />
+                </div>
+              </div>
+              <p class="sim-note mono">Cálculo referencial a plazo base de 24 meses · Tasa mensual = TEA / 12</p>
+            </div>
+
+            <div class="sim-output" aria-live="polite">
+              <div class="sim-kpi-grid">
+                <div class="sim-kpi">
+                  <span>Cuota Mensual Base</span>
+                  <strong class="mono" id="sim-cuota-res">S/ 748.86</strong>
+                </div>
+                <div class="sim-kpi sim-kpi--emerald">
+                  <span>Ahorro en Intereses</span>
+                  <strong class="mono text-emerald-bright" id="sim-ahorro-res">S/ 978.40</strong>
+                  <small class="mono" id="sim-ahorro-usd">≈ USD 260.77</small>
+                </div>
+                <div class="sim-kpi">
+                  <span>Tiempo Ahorrado</span>
+                  <strong class="mono" id="sim-plazo-res">7 meses menos</strong>
+                  <small class="mono" id="sim-nuevo-plazo">Liquidación en 17 meses</small>
+                </div>
+              </div>
+
+              <div class="sim-bar-compare">
+                <div class="sim-bar-item">
+                  <span>Interés Plan Original</span>
+                  <div class="progress-track">
+                    <div class="progress-fill progress-fill--muted" style="width: 100%"></div>
+                  </div>
+                  <strong class="mono" id="sim-int-base">S/ 2,972.64</strong>
+                </div>
+                <div class="sim-bar-item">
+                  <span>Interés Con Abono Extra</span>
+                  <div class="progress-track">
+                    <div class="progress-fill progress-fill--emerald" id="sim-int-extra-bar" style="width: 67%"></div>
+                  </div>
+                  <strong class="mono text-emerald-bright" id="sim-int-extra">S/ 1,994.24</strong>
+                </div>
+              </div>
+
+              <a
+                href="https://upc-pre-si705-debtgo-frontend.vercel.app/auth/sign-up?monto=15000&tea=18&abono=250&theme=dark"
+                id="sim-save-cta"
+                class="btn btn-emerald btn-lg btn-block"
+              >
+                <span>Guardar este plan en DebtGo</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== SHOWCASE DE LA APP Y VIDEO DEMO ======================== -->
+      <section class="section" id="demo-app" aria-labelledby="demo-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="demo-title">Explora las vistas de la aplicación y su recorrido en video</h2>
+            <p class="section-lead">
+              Cambia entre las vistas principales del Frontend Angular o reproduce la presentación
+              del producto.
+            </p>
+          </div>
+
+          <div class="demo-layout">
+            <div class="demo-card">
+              <div class="demo-tablist" role="tablist" aria-label="Vistas de la aplicación DebtGo">
+                <button type="button" role="tab" id="dtab-dash" aria-selected="true" aria-controls="dpanel-dash" tabindex="0" class="demo-tab is-active">
+                  Dashboard
+                </button>
+                <button type="button" role="tab" id="dtab-debts" aria-selected="false" aria-controls="dpanel-debts" tabindex="-1" class="demo-tab">
+                  Estrategias
+                </button>
+                <button type="button" role="tab" id="dtab-expenses" aria-selected="false" aria-controls="dpanel-expenses" tabindex="-1" class="demo-tab">
+                  Gastos
+                </button>
+                <button type="button" role="tab" id="dtab-reports" aria-selected="false" aria-controls="dpanel-reports" tabindex="-1" class="demo-tab">
+                  Reportes
+                </button>
+              </div>
+
+              <div role="tabpanel" id="dpanel-dash" aria-labelledby="dtab-dash" class="demo-panel">
+                <h3>Panel Ejecutivo en Tiempo Real</h3>
+                <p>
+                  Visualiza en un solo vistazo tu saldo total pendiente, gasto acumulado del periodo,
+                  alertas sin leer, tipo de cambio USD→PEN y feriados bancarios del Perú.
+                </p>
+                <a href="https://upc-pre-si705-debtgo-frontend.vercel.app/dashboard?theme=dark" data-app-route="dashboard" class="btn btn-primary btn-sm">
+                  Abrir Dashboard en App ↗
+                </a>
+              </div>
+
+              <div role="tabpanel" id="dpanel-debts" aria-labelledby="dtab-debts" class="demo-panel" hidden>
+                <h3>Consolidación y Plan Priorizado</h3>
+                <p>
+                  Unifica múltiples deudas activas o distribuye tu presupuesto disponible para amortizar
+                  priorizando las obligaciones más urgentes o costosas.
+                </p>
+                <a href="https://upc-pre-si705-debtgo-frontend.vercel.app/deudas/estrategias?theme=dark" data-app-route="strategies" class="btn btn-primary btn-sm">
+                  Abrir Estrategias ↗
+                </a>
+              </div>
+
+              <div role="tabpanel" id="dpanel-expenses" aria-labelledby="dtab-expenses" class="demo-panel" hidden>
+                <h3>Registro de Gastos con Evaluación Transaccional</h3>
+                <p>
+                  Cada gasto registrado verifica el porcentaje de consumo de tu categoría y genera
+                  alertas automáticas si supera el umbral configurado.
+                </p>
+                <a href="https://upc-pre-si705-debtgo-frontend.vercel.app/gastos?theme=dark" data-app-route="expenses" class="btn btn-primary btn-sm">
+                  Abrir Control de Gastos ↗
+                </a>
+              </div>
+
+              <div role="tabpanel" id="dpanel-reports" aria-labelledby="dtab-reports" class="demo-panel" hidden>
+                <h3>Reportes Analíticos y Tablas Accesibles</h3>
+                <p>
+                  Consulta gráficos interactivos de presupuesto vs. gasto y distribución de cuotas por
+                  estado (Pagado, Pendiente, Vencido) junto con tablas de respaldo.
+                </p>
+                <a href="https://upc-pre-si705-debtgo-frontend.vercel.app/reportes?theme=dark" data-app-route="reports" class="btn btn-primary btn-sm">
+                  Abrir Reportes ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="video-card" id="video-embed-box">
+              <div class="video-placeholder">
+                <div class="video-play-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="6 4 20 12 6 20 6 4" />
+                  </svg>
+                </div>
+                <h3>About-the-Product Intro Video (YouTube)</h3>
+                <p>
+                  Asigna el ID del video en <code>YOUTUBE_VIDEO_ID</code> dentro de <code>config.js</code>
+                  para embeber automáticamente el reproductor de YouTube.
+                </p>
+                <a href="https://upc-pre-si705-debtgo-frontend.vercel.app/auth/sign-up?theme=dark" data-app-route="register" class="btn btn-emerald btn-sm">
+                  Probar la App en Vivo ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== CONTACTO Y REDES SOCIALES ======================== -->
+      <section class="section section-alt" id="contacto" aria-labelledby="contacto-title">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <h2 id="contacto-title">Contáctanos y sigue el desarrollo de DebtGo</h2>
+            <p class="section-lead">
+              ¿Tienes consultas sobre la plataforma, soporte de acceso o demostración académica?
+              Escríbenos directamente.
+            </p>
+
+            <dl class="contact-list">
+              <div>
+                <dt>Correo oficial</dt>
+                <dd><a href="mailto:contacto@debtgo.pe">contacto@debtgo.pe</a></dd>
+              </div>
+              <div>
+                <dt>Ubicación</dt>
+                <dd>Lima, Perú — UPC Ingeniería de Sistemas de Información</dd>
+              </div>
+            </dl>
+
+            <div class="social-links" aria-label="Redes sociales de DebtGo">
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>
+              <a href="https://github.com/iragzcode/upc-pre-si705-debtgo-frontend" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-pill">YouTube</a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <h3>Envíanos un mensaje</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">Nombre completo</label>
+                <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="Ej. Camila Ruiz" required />
+                <span class="field-error" id="error-name" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Correo electrónico</label>
+                <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="camila@correo.pe" required />
+                <span class="field-error" id="error-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-topic">Asunto</label>
+              <select id="contact-topic" name="topic" required>
+                <option value="">Selecciona un motivo</option>
+                <option value="consulta">Consulta sobre DebtGo</option>
+                <option value="soporte">Soporte de cuenta</option>
+                <option value="demo">Demostración SI705 (UPC)</option>
+              </select>
+              <span class="field-error" id="error-topic" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Mensaje</label>
+              <textarea id="contact-message" name="message" rows="3" placeholder="Cuéntanos cómo podemos ayudarte..." required></textarea>
+              <span class="field-error" id="error-message" role="alert"></span>
+            </div>
+
+            <div class="form-check">
+              <input type="checkbox" id="contact-terms" required />
+              <label for="contact-terms">
+                Acepto los
+                <button type="button" class="text-btn" data-open-legal="terms">Términos y Condiciones de Servicio</button>
+                y la
+                <button type="button" class="text-btn" data-open-legal="privacy">Política de Privacidad</button>
+              </label>
+            </div>
+            <span class="field-error" id="error-terms" role="alert"></span>
+
+            <button type="submit" class="btn btn-emerald btn-block">Enviar Mensaje</button>
+            <div class="form-feedback" id="contact-feedback" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================== FOOTER LEGAL COMPLETO ======================== -->
+    <footer class="site-footer" aria-label="Pie de página legal e institucional">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#inicio" class="brand footer-brand" aria-label="DebtGo — Volver arriba">
+              <svg class="brand-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="dg-footer-logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1E40AF" />
+                    <stop offset="100%" stop-color="#059669" />
+                  </linearGradient>
+                </defs>
+                <rect width="40" height="40" rx="11" fill="url(#dg-footer-logo-grad)" />
+                <circle cx="22" cy="10.2" r="2.2" fill="#FFFFFF" />
+                <path
+                  d="M30.2 18.2h-1.4c-.7-1.6-2-2.8-3.6-3.5V12l-3.1 1.9c-.6-.1-1.3-.2-1.9-.2-4 0-7.2 2.8-7.8 6.3-.5-.2-1.1-.6-1.1-1.2 0-.5-.4-.9-.9-.9s-.9.4-.9.9c0 1.4.9 2.6 2.1 3.1.4 1.8 1.4 3.4 2.9 4.4v2.3c0 .5.4.9.9.9h1.9c.5 0 .9-.4.9-.9v-1.6c.6.1 1.3.2 2 .2.8 0 1.4-.1 2.1-.2v1.6c0 .5.4.9.9.9h1.9c.5 0 .9-.4.9-.9v-2.3c1.4-.9 2.4-2.3 2.8-3.9h1.3c.7 0 1.3-.6 1.3-1.3v-1.6c0-.7-.6-1.3-1.2-1.3zM23 18.2c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"
+                  fill="#FFFFFF"
+                />
+              </svg>
+              <span class="brand-text">
+                <strong>DebtGo</strong>
+              </span>
+            </a>
+            <p class="footer-desc">
+              Organización financiera personal, simulación de créditos y presupuestos inteligentes
+              para jóvenes profesionales en el Perú.
+            </p>
+            <div class="footer-env-control">
+              <span class="mono" id="footer-env-label">Entorno: Producción</span>
+              <button type="button" class="env-chip" id="footer-env-toggle">Local | Producción</button>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Plataforma</h4>
+            <ul>
+              <li><a href="https://upc-pre-si705-debtgo-frontend.vercel.app/auth/sign-in?theme=dark" data-app-route="login">Iniciar Sesión</a></li>
+              <li><a href="https://upc-pre-si705-debtgo-frontend.vercel.app/auth/sign-up?theme=dark" data-app-route="register">Crear Cuenta Gratis</a></li>
+              <li><a href="https://upc-pre-si705-debtgo-frontend.vercel.app/dashboard?theme=dark" data-app-route="dashboard">Dashboard</a></li>
+              <li><a href="https://upc-pre-si705-debtgo-frontend.vercel.app/deudas/nueva?theme=dark" data-app-route="simulator">Simulador</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Repositorios</h4>
+            <ul>
+              <li><a href="https://github.com/iragzcode/upc-pre-si705-debtgo-frontend" target="_blank" rel="noopener noreferrer">Frontend Angular</a></li>
+              <li><a href="https://github.com/iragzcode/upc-pre-si705-debtgo-backend" target="_blank" rel="noopener noreferrer">Backend Spring Boot</a></li>
+              <li><a href="https://upc-pre-si705-debtgo-backend.onrender.com/swagger-ui/index.html" target="_blank" rel="noopener noreferrer">OpenAPI / Swagger</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal y Ética</h4>
+            <ul>
+              <li>
+                <button type="button" class="text-btn" data-open-legal="terms">
+                  Términos y Condiciones de Servicio
+                </button>
+              </li>
+              <li>
+                <button type="button" class="text-btn" data-open-legal="privacy">
+                  Política de Privacidad
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Luxus · DebtGo — UPC Ingeniería de Sistemas de Información (SI705)</span>
+          <span class="footer-team">
+            Alva Camino Max · Bravo Ochante Marycielo · Cordero Casavilca Cielo · Martinez Vivanco Vasco · Trinidad Mautino Leonel
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ======================== MODAL LEGAL ACCESIBLE ======================== -->
+    <div class="modal-backdrop" id="legal-modal-backdrop" hidden>
+      <div
+        class="modal-dialog"
+        id="legal-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="legal-modal-title"
+        tabindex="-1"
+      >
+        <div class="modal-header">
+          <h2 id="legal-modal-title">Términos y Condiciones de Servicio — DebtGo</h2>
+          <button type="button" class="icon-btn" id="legal-modal-close" aria-label="Cerrar ventana legal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body" id="legal-modal-body"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary btn-sm" id="legal-modal-accept">Entendido</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
